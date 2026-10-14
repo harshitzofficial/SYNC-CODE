@@ -126,10 +126,11 @@ export const Register = () => {
     // --- INITIALIZATION ---
     // Runs exactly once when the component first loads onto the screen
     useEffect(() => {
-        console.log(params.roomId)
-        // If the user arrived via a shared link (e.g., domain.com/register/xyz), pre-fill the Room ID input
-        setRoomId(params.roomId || "");
-    }, [])
+        if (params.roomId) {
+            console.log("Room ID from URL:", params.roomId);
+            setRoomId(params.roomId);
+        }
+    }, [params.roomId])
 
     // --- UI RENDER (JSX) ---
     return (

@@ -46,7 +46,7 @@ async function processSubmission(submission: any) {
                 codeFilePath = path.join(codeDir, "userCode.js");
                 await fs.writeFile(codeFilePath, code);
 
-                executionCommand = `docker run --rm --memory="512m" --cpus="0.5" --network none -v "${dockerPath}:/usr/src/app" -w /usr/src/app node:18-alpine node userCode.js input.txt`;
+                executionCommand = `docker run --rm --memory="256m" --cpus="0.5" --network none -v "${dockerPath}:/usr/src/app" -w /usr/src/app node:18-alpine node userCode.js input.txt`;
                 break;
 
             case "python":
@@ -54,19 +54,19 @@ async function processSubmission(submission: any) {
 
                 await fs.writeFile(codeFilePath, code);
 
-                executionCommand = `docker run --rm --memory="512m" --cpus="0.5" --network none -v "${dockerPath}:/usr/src/app" -w /usr/src/app python:3.9-alpine python userCode.py input.txt`;
+                executionCommand = `docker run --rm --memory="256m" --cpus="0.5" --network none -v "${dockerPath}:/usr/src/app" -w /usr/src/app python:3.9-alpine python userCode.py input.txt`;
                 break;
 
             case "cpp":
                 codeFilePath = path.join(codeDir, "userCode.cpp");
                 await fs.writeFile(codeFilePath, code);
-                executionCommand = `docker run --rm --memory="512m" --cpus="0.5" --network none -v "${dockerPath}:/usr/src/app" -w /usr/src/app gcc:latest sh -c "g++ userCode.cpp -o a.out && ./a.out < input.txt"`;
+                executionCommand = `docker run --rm --memory="256m" --cpus="0.5" --network none -v "${dockerPath}:/usr/src/app" -w /usr/src/app gcc:latest sh -c "g++ userCode.cpp -o a.out && ./a.out < input.txt"`;
                 break;
 
             case "go":
                 codeFilePath = path.join(codeDir, "userCode.go");
                 await fs.writeFile(codeFilePath, code);
-                executionCommand = `docker run --rm --memory="512m" --cpus="0.5" --network none -v "${dockerPath}:/usr/src/app" -w /usr/src/app golang:1.20-alpine sh -c "go run userCode.go < input.txt"`;
+                executionCommand = `docker run --rm --memory="256m" --cpus="0.5" --network none -v "${dockerPath}:/usr/src/app" -w /usr/src/app golang:1.20-alpine sh -c "go run userCode.go < input.txt"`;
                 break;
 
             default: throw new Error("Unsupported language");

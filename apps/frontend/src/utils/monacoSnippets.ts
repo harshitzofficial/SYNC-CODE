@@ -17,13 +17,35 @@ export const registerMonacoSnippets = (monaco: Monaco) => {
                     endColumn: word.endColumn,
                 };
                 
+                const textBeforeCursor = model.getValueInRange({
+                    startLineNumber: position.lineNumber,
+                    startColumn: 1,
+                    endLineNumber: position.lineNumber,
+                    endColumn: position.column
+                });
+                
                 return {
-                    suggestions: snippets.map(snippet => ({
-                        ...snippet,
-                        range,
-                        kind: monaco.languages.CompletionItemKind.Snippet,
-                        insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
-                    }))
+                    suggestions: snippets.map(snippet => {
+                        let currentRange = { ...range };
+                        
+                        // Find the longest suffix of textBeforeCursor that is a prefix of insertText
+                        // This ensures that if the user typed "std::co" or "#inc", the entire typed 
+                        // portion is removed and replaced by the snippet, just like a real editor.
+                        for (let i = textBeforeCursor.length; i > word.word.length; i--) {
+                            const suffix = textBeforeCursor.slice(-i);
+                            if (snippet.insertText.startsWith(suffix)) {
+                                currentRange.startColumn = position.column - i;
+                                break;
+                            }
+                        }
+                        
+                        return {
+                            ...snippet,
+                            range: currentRange,
+                            kind: monaco.languages.CompletionItemKind.Snippet,
+                            insertTextRules: monaco.languages.CompletionItemInsertTextRule.InsertAsSnippet,
+                        };
+                    })
                 };
             }
         });

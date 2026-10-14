@@ -349,6 +349,22 @@ export const CodeEditor = () => {
     const handleEditorDidMount = (editor: any) => {
         editorRef.current = editor;
 
+        // Intercept paste to prevent massive payloads from crashing Yjs and the WebSocket
+        const editorDomNode = typeof editor.getContainerDomNode === 'function' 
+            ? editor.getContainerDomNode() 
+            : (typeof editor.getDomNode === 'function' ? editor.getDomNode() : null);
+
+        if (editorDomNode) {
+            editorDomNode.addEventListener('paste', (e: ClipboardEvent) => {
+                const pastedText = e.clipboardData?.getData('text') || "";
+                if (pastedText.length > 50000) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    toast.error("Paste limit exceeded", { description: "You cannot paste more than 50,000 characters at once to ensure room stability." });
+                }
+            }, { capture: true });
+        }
+
         const doc = new Y.Doc();
         // Connect to our specialized Yjs WebSocket server on port 5001
         const provider = new WebsocketProvider(import.meta.env.VITE_YJS_WEBSOCKET_URL || `ws://${window.location.hostname}:5001`, user.roomId, doc);
