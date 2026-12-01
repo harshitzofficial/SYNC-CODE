@@ -3,19 +3,7 @@
 > **SYNC-CODE** is a real-time collaborative coding platform featuring a multi-language code editor, interactive whiteboard, WebRTC-based audio/video chat, and integrated AI pair programming.
 
 **Live Demo:** [https://code-canvas-frontend.vercel.app/](https://code-canvas-frontend.vercel.app/).
-<img width="1727" height="1017" alt="image" src="https://github.com/user-attachments/assets/dda4d06f-4125-4b54-9ce7-f199bb89e0cc" />
-
-
-
-| Code Editor | Whiteboard |
-| :---------: | :--------: |
-| <img src="https://github.com/user-attachments/assets/da6986f7-8389-482c-8158-5eed357bd793" alt="Code Editor" width="100%"> | <img src="https://github.com/user-attachments/assets/e3568152-fc42-4cc2-9920-9b2f9f887961" alt="Whiteboard" width="100%"> |
-
----
-
-|  |  |  |
-| :--: | :--------: | :----: |
-| <img src="https://github.com/user-attachments/assets/dc521a9c-66cf-4c53-b6aa-f677560d7a46" alt="Mobile Home" width="250"> | <img src="https://github.com/user-attachments/assets/03d253b9-c470-49a5-a27d-706230adce00" alt="Mobile Whiteboard" width="250"> | <img src="https://github.com/user-attachments/assets/82986f91-0c6d-4402-bad9-1c04e430cc78" alt="Mobile Editor" width="250"> |
+<img width="1917" height="1037" alt="image" src="https://github.com/user-attachments/assets/1fadfcad-6a07-4a95-9bdd-eb86cf83cef1" />
 
 ---
 
