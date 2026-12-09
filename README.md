@@ -923,7 +923,7 @@ Monaco Editor is also enhanced with custom code snippets for JavaScript, Python,
 | Build-time dependency leakage | Multi-stage Docker builds exclude `devDependencies` from runner images |
 
 ---
-
+https://chatgpt.com/share/6b1448ba-06fc-83ee-870c-07bb90938adc
 ## Glossary
 
 | Term | Definition |
